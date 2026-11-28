@@ -4,10 +4,12 @@ import { siteSettings } from "@/data/siteSettings";
 import { socialLinks } from "@/data/socialLinks";
 import { InstagramGlyph } from "@/components/Brand";
 import { Reveal } from "@/components/Reveal";
+import { InstagramDesktop } from "@/components/InstagramDesktop";
 
 export function InstagramSection() {
   return (
-    <section className="blush-scene py-14 sm:py-20">
+    <section className="blush-scene py-14 sm:py-20 min-[1100px]:bg-transparent min-[1100px]:py-0">
+      <div className="min-[1100px]:hidden">
       <div className="shell">
         <Reveal>
           <h2 className="glow-title title-line font-display text-4xl text-ink sm:text-5xl">
@@ -46,6 +48,8 @@ export function InstagramSection() {
           {siteSettings.instagram.cta}
         </a>
       </div>
+      </div>
+      <InstagramDesktop />
     </section>
   );
 }

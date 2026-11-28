@@ -31,6 +31,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <div className="home-flow">
       <Hero />
       <ProductCarousel />
       <CustomCakeSection />
@@ -38,7 +39,8 @@ export default function HomePage() {
       <OrderSteps />
       <DeliverySection />
       <InstagramSection />
-      <ContactBand />
+      <ContactBand finale />
+      </div>
     </>
   );
 }

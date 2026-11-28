@@ -3,11 +3,12 @@ import Link from "next/link";
 import { MapPin, Truck } from "lucide-react";
 import { deliverySettings } from "@/data/deliverySettings";
 import { Reveal } from "@/components/Reveal";
+import { DeliveryDesktop } from "@/components/DeliveryDesktop";
 
 export function DeliverySection() {
   return (
-    <section className="bg-cream py-14 sm:py-20">
-      <div className="shell grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+    <section className="bg-cream py-14 sm:py-20 min-[1100px]:bg-transparent min-[1100px]:py-0">
+      <div className="shell grid items-center gap-8 min-[1100px]:hidden lg:grid-cols-[0.9fr_1.1fr]">
         <div className="photo-frame relative aspect-[4/5] sm:aspect-[5/4]">
           <Image
             src="/images/hero.jpg"
@@ -51,6 +52,7 @@ export function DeliverySection() {
           </Link>
         </div>
       </div>
+      <DeliveryDesktop />
     </section>
   );
 }

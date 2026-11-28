@@ -2,10 +2,15 @@ import { siteSettings } from "@/data/siteSettings";
 import { socialLinks } from "@/data/socialLinks";
 import { InstagramGlyph, WhatsAppGlyph } from "@/components/Brand";
 import { quickOrderMessage, whatsappHref } from "@/lib/whatsapp";
+import { ContactCloseDesktop } from "@/components/ContactCloseDesktop";
 
-export function ContactBand() {
+export function ContactBand({ finale = false }: { finale?: boolean }) {
   return (
-    <section id="contact" className="relative overflow-hidden bg-cream py-16 sm:py-20">
+    <section
+      id="contact"
+      className={`relative overflow-hidden bg-cream py-16 sm:py-20${finale ? " min-[1100px]:bg-transparent min-[1100px]:py-0" : ""}`}
+    >
+      <div className={finale ? "min-[1100px]:hidden" : undefined}>
       <p className="pointer-events-none absolute left-4 top-6 font-script text-3xl text-berry/80 sm:left-10 sm:text-5xl">
         Une envie sucrée ?
         <span className="block">On en parle !</span>
@@ -50,6 +55,8 @@ export function ContactBand() {
           <span className="btn-wa mt-5 w-full">Ouvrir WhatsApp</span>
         </a>
       </div>
+      </div>
+      {finale ? <ContactCloseDesktop /> : null}
     </section>
   );
 }

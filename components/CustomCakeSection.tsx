@@ -1,14 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { siteSettings } from "@/data/siteSettings";
+import { CustomCakeDesktop } from "@/components/CustomCakeDesktop";
+import { CustomCakeMobile } from "@/components/CustomCakeMobile";
 import { Reveal } from "@/components/Reveal";
 
 export function CustomCakeSection() {
   const { custom } = siteSettings;
 
   return (
-    <section id="personnalises" className="blush-scene overflow-hidden py-14 sm:py-20">
-      <div className="shell grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+    <section
+      id="personnalises"
+      className="overflow-hidden py-14 sm:py-20 max-md:py-0 min-[1100px]:bg-transparent min-[1100px]:py-0"
+    >
+      <CustomCakeMobile />
+      <div className="shell grid items-center gap-8 max-md:hidden min-[1100px]:hidden">
         <Reveal>
           <h2 className="glow-title title-line font-display text-4xl text-ink sm:text-5xl">
             {custom.title}
@@ -39,6 +45,7 @@ export function CustomCakeSection() {
           </div>
         </div>
       </div>
+      <CustomCakeDesktop />
     </section>
   );
 }

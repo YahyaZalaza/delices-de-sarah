@@ -23,7 +23,7 @@ export function CupcakeMark({ className = "h-10 w-10" }: { className?: string })
   );
 }
 
-export function Logo({ compact = false }: { compact?: boolean }) {
+export function Logo({ compact = false, tagHeart = true }: { compact?: boolean; tagHeart?: boolean }) {
   return (
     <span className="flex min-w-0 items-center gap-2">
       <CupcakeMark className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
@@ -34,7 +34,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
         {!compact && (
           <span className="mt-1 flex items-center gap-1 text-[0.58rem] uppercase tracking-[0.16em] text-berry sm:text-[0.64rem]">
             Pâtisseries maison
-            <Heart className="h-2.5 w-2.5 fill-berry text-berry" aria-hidden="true" />
+            {tagHeart ? <Heart className="h-2.5 w-2.5 fill-berry text-berry" aria-hidden="true" /> : null}
           </span>
         )}
       </span>

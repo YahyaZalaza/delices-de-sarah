@@ -1,12 +1,17 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteSettings } from "@/data/siteSettings";
 import { socialLinks } from "@/data/socialLinks";
 import { InstagramGlyph, Logo, WhatsAppGlyph } from "@/components/Brand";
 import { quickOrderMessage, whatsappHref } from "@/lib/whatsapp";
 
 export function Footer() {
+  const home = usePathname() === "/";
+
   return (
-    <footer className="border-t border-blush bg-foam">
+    <footer className={`border-t border-blush bg-foam${home ? " min-[1100px]:hidden" : ""}`}>
       <div className="shell flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between">
         <Link href="/#accueil" aria-label="Retour à l’accueil">
           <Logo />

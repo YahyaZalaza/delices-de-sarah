@@ -61,9 +61,10 @@ export const siteSettings = {
     whatsappText: "Une question ? Une commande ? Je vous réponds rapidement",
   },
   perks: [
-    { title: "Fait maison avec passion", icon: "home" as const },
-    { title: "Des ingrédients de qualité", icon: "heart" as const },
-    { title: "Le goût du partage", icon: "leaf" as const },
+    { title: "Fait maison\navec passion", icon: "home" as const },
+    { title: "Des ingrédients\nde qualité", icon: "leaf" as const },
+    { title: "Médine\net alentours", icon: "truck" as const },
+    { title: "Le goût\ndu partage", icon: "heart" as const },
   ],
   steps: [
     {
